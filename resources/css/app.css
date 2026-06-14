@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F9F6F0;
+  --color-warm-white: #FFFDF9;
+  --color-forest: #2D5A3F;
+  --color-forest-light: #3E7B56;
+  --color-forest-dark: #1E3D2A;
+  --color-sage: #8BA888;
+  --color-sage-light: #D4E0D0;
+  --color-terracotta: #C17B5B;
+  --color-terracotta-light: #F5E6DC;
+  --color-charcoal: #1a1a1a;
+  --color-warm-gray: #6B6762;
+  --color-warm-gray-light: #8A8580;
+  --color-stone: #E8E3D9;
+  --color-hover-bg: #F5F0E8;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: #FFFDF9;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4 {
+  color: inherit;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0.75rem 1.75rem; font-size: 0.9375rem; font-weight: 600;
+  border-radius: 9999px; transition: all 0.2s ease;
+  cursor: pointer; text-decoration: none; border: none;
+}
+.btn-primary { background: #2D5A3F; color: #FFFDF9; box-shadow: 0 2px 8px rgba(45,90,63,0.2); }
+.btn-primary:hover { background: #1E3D2A; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(45,90,63,0.3); }
+.btn-outline { background: transparent; color: #2D5A3F; border: 2px solid #2D5A3F; }
+.btn-outline:hover { background: #2D5A3F; color: #FFFDF9; }
+.btn-sm { padding: 0.5rem 1.25rem; font-size: 0.8125rem; }
+
+/* ============================================
+   CARDS — no border, no shadow, no outline
+   ============================================ */
+.hover-card {
+  transition: background-color 0.2s ease;
+}
+.hover-card:hover {
+  background-color: #F5F0E8;
+}
+
+.category-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #2D5A3F;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.card-thumb {
+  width: 5rem; height: 5rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.card-thumb-lg {
+  width: 100%;
+  aspect-ratio: 16/10;
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+/* ============================================
+   PROSE — article reading
+   ============================================ */
+.prose {
+  max-width: 700px; margin: 0 auto;
+  font-size: 1.1875rem; line-height: 1.85;
+  color: #1a1a1a;
+}
+.prose h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.75rem; font-weight: 700; color: #1E3D2A;
+  margin-top: 3rem; margin-bottom: 1rem;
+  padding-bottom: 0.5rem; border-bottom: 2px solid #D4E0D0;
+}
+.prose h3 { font-size: 1.25rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.75rem; }
+.prose p { margin-bottom: 1.5rem; }
+.prose a { color: #2D5A3F; text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.prose a:hover { color: #1E3D2A; }
+.prose ul, .prose ol { margin-bottom: 1.5rem; padding-left: 1.75rem; }
+.prose li { margin-bottom: 0.75rem; }
+.prose blockquote {
+  border-left: 4px solid #C17B5B; padding: 1rem 1.5rem; margin: 2rem 0;
+  background: #F5E6DC; border-radius: 0 0.75rem 0.75rem 0; color: #6B6762; font-style: italic;
+}
+.prose img { max-width: 100%; height: auto; border-radius: 0.75rem; margin: 2.5rem 0; }
+@media (max-width: 768px) { .prose { font-size: 1.0625rem; } }
+
+/* ============================================
+   FORMS
+   ============================================ */
+.input {
+  width: 100%; padding: 0.75rem 1rem; border: 2px solid #E8E3D9;
+  border-radius: 0.75rem; font-size: 0.9375rem; color: #1a1a1a;
+  background: #FFFDF9; transition: border-color 0.2s ease;
+}
+.input:focus { outline: none; border-color: #2D5A3F; box-shadow: 0 0 0 4px rgba(45,90,63,0.08); }
+.input::placeholder { color: #8A8580; }
+
+/* ============================================
+   ADMIN
+   ============================================ */
+.badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+.badge-green { background: #D4E0D0; color: #2D5A3F; }
+.badge-yellow { background: #FEF3C7; color: #92400E; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.badge-gray { background: #F3F4F6; color: #6B7280; }
+.nav-item { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-size: 0.875rem; color: #6B6762; transition: all 0.15s ease; }
+.nav-item:hover { background: #F5F0E8; color: #1a1a1a; }
+.nav-item.active { background: #D4E0D0; color: #2D5A3F; font-weight: 600; }
+.nav-section { font-size: 0.6875rem; font-weight: 700; color: #8A8580; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.75rem 0.75rem 0.25rem; }
+.stat-card { background: #FFFDF9; border: 1px solid #E8E3D9; border-radius: 0.75rem; padding: 1rem 1.25rem; }
